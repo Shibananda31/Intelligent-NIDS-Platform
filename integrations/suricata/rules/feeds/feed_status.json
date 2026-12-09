@@ -1,0 +1,61 @@
+{
+  "last_updated": "2026-12-08T08:56:38.598427+00:00",
+  "total_active_signatures": 1152,
+  "feeds": [
+    {
+      "id": "custom_rules",
+      "name": "SentinelNIDS Custom Rules",
+      "status": "loaded",
+      "rule_count": 3
+    },
+    {
+      "id": "et_open_scan",
+      "name": "ET Open \u2014 Network Scans & Recon",
+      "license": "BSD-3-Clause / ET Open Community",
+      "status": "updated",
+      "rule_count": 286
+    },
+    {
+      "id": "et_open_dns",
+      "name": "ET Open \u2014 DNS Threats & Tunneling",
+      "license": "BSD-3-Clause / ET Open Community",
+      "status": "updated",
+      "rule_count": 26
+    },
+    {
+      "id": "et_open_icmp",
+      "name": "ET Open \u2014 ICMP & Flood Rules",
+      "license": "BSD-3-Clause / ET Open Community",
+      "status": "updated",
+      "rule_count": 14
+    },
+    {
+      "id": "et_open_web",
+      "name": "ET Open \u2014 Web Server Attacks",
+      "license": "BSD-3-Clause / ET Open Community",
+      "status": "updated",
+      "rule_count": 721
+    },
+    {
+      "id": "abuse_ja3",
+      "name": "Abuse.ch SSLBL JA3 Fingerprints",
+      "license": "CC0 / Free Community Feed",
+      "status": "updated",
+      "rule_count": 97
+    },
+    {
+      "id": "abuse_sslip",
+      "name": "Abuse.ch SSLBL C2 IP Rules",
+      "license": "CC0 / Free Community Feed",
+      "status": "updated",
+      "rule_count": 0
+    },
+    {
+      "id": "abuse_feodo",
+      "name": "Abuse.ch Feodo Tracker C2 IPs",
+      "license": "CC0 / Free Community Feed",
+      "status": "updated",
+      "rule_count": 5
+    }
+  ]
+}

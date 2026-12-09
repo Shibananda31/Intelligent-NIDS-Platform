@@ -1,0 +1,5 @@
+alert ip any any -> 162.243.103.246 any (msg:"Abuse.ch Feodo Tracker Botnet C2 IP (162.243.103.246)"; classtype:trojan-activity; sid:9100001; rev:1;)
+alert ip any any -> 178.62.3.223 any (msg:"Abuse.ch Feodo Tracker Botnet C2 IP (178.62.3.223)"; classtype:trojan-activity; sid:9100002; rev:1;)
+alert ip any any -> 27.133.154.218 any (msg:"Abuse.ch Feodo Tracker Botnet C2 IP (27.133.154.218)"; classtype:trojan-activity; sid:9100003; rev:1;)
+alert ip any any -> 34.204.119.63 any (msg:"Abuse.ch Feodo Tracker Botnet C2 IP (34.204.119.63)"; classtype:trojan-activity; sid:9100004; rev:1;)
+alert ip any any -> 50.16.16.211 any (msg:"Abuse.ch Feodo Tracker Botnet C2 IP (50.16.16.211)"; classtype:trojan-activity; sid:9100005; rev:1;)

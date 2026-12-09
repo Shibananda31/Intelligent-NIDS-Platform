@@ -1,0 +1,12 @@
+{
+  "dataset": "CIC-IDS2017",
+  "raw_total_mb": 843.66,
+  "raw_total_rows": 2830743,
+  "split_strategy": {
+    "isolation_forest": "Capture-day isolated: fit on Monday BENIGN only; validate & test on Tue-Fri held-out splits",
+    "random_forest": "Deduplicated Tue-Fri stratified 70% Train / 15% Validation / 15% Test (no duplicate overlap)"
+  },
+  "random_seed": 42,
+  "peak_ram_mb": 305.18,
+  "trained_at": "2026-12-09T01:26:21.340751+00:00"
+}

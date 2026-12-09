@@ -1,0 +1,10 @@
+{
+  "0": "BENIGN",
+  "1": "Bot",
+  "2": "Brute Force",
+  "3": "DDoS",
+  "4": "DoS",
+  "5": "Infiltration",
+  "6": "PortScan",
+  "7": "Web Attack"
+}

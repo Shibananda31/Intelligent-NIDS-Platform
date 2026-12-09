@@ -1,0 +1,33 @@
+{
+  "schema_name": "SentinelNIDS_Canonical_10F_v2",
+  "features": [
+    "duration",
+    "orig_bytes",
+    "resp_bytes",
+    "orig_pkts",
+    "resp_pkts",
+    "dest_port",
+    "byte_rate",
+    "pkt_rate",
+    "fwd_pkt_len_mean",
+    "bwd_pkt_len_mean"
+  ],
+  "units": {
+    "duration": "seconds",
+    "orig_bytes": "bytes",
+    "resp_bytes": "bytes",
+    "orig_pkts": "packets",
+    "resp_pkts": "packets",
+    "dest_port": "port_number_0_65535",
+    "byte_rate": "bytes_per_sec",
+    "pkt_rate": "packets_per_sec",
+    "fwd_pkt_len_mean": "bytes_per_packet",
+    "bwd_pkt_len_mean": "bytes_per_packet"
+  },
+  "excluded_leakage_columns": [
+    "Flow ID",
+    "Source IP",
+    "Destination IP",
+    "Timestamp"
+  ]
+}

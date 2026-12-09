@@ -1,0 +1,47 @@
+%YAML 1.1
+---
+# Reference Suricata 8.0 configuration for Intelligent-NIDS-Platform
+# Place on Linux/WSL2 sensor or Windows Suricata (D:\Suricata\etc\suricata.yaml)
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+    SSH_PORTS: "22"
+
+default-log-dir: D:\Desktop\Intelligent-NIDS-Platform\data\imports\suricata
+
+stats:
+  enabled: yes
+  interval: 8
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      community-id: true
+      community-id-seed: 0
+      types:
+        - alert:
+            payload: yes
+            payload-printable: yes
+            metadata: yes
+            tagged-packets: yes
+        - anomaly:
+            enabled: yes
+        - http:
+            extended: yes
+        - dns:
+            query: yes
+            answer: yes
+        - tls:
+            extended: yes
+        - flow
+
+default-rule-path: D:\Desktop\Intelligent-NIDS-Platform\integrations\suricata\rules
+rule-files:
+  - custom.rules

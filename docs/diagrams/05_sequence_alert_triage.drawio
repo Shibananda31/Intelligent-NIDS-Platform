@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="nids-diag" name="Operational Sequence: Ingestion, Correlation, Triage &amp; Reporting">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1130" pageHeight="400">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s1" value="Analyst / Admin&#10;(React Dashboard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontSize=12;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="200" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="FastAPI Gateway&#10;(JWT + RBAC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#0f172a;fontSize=12;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="200" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Ingestion &amp; Correlation&#10;(Parsers + Correlator + ML)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=12;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="580" y="80" width="230" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="SQLAlchemy DB&#10;(Events, Alerts, Audit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#0f172a;fontSize=12;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="870" y="80" width="200" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="1. Trigger Demo / Poll / Upload" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#0f172a;fontSize=12;fontStyle=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="200" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="2. Parse, Dedup, Correlate &amp; ML Score" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#0f172a;fontSize=12;fontStyle=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="200" width="270" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="3. Persist Linked Evidence &amp; Audit Log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#0f172a;fontSize=12;fontStyle=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="295" width="270" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="4. Triage Status + Export CSV / PDF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#0f172a;fontSize=12;fontStyle=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="295" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" value="POST /ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s1" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" value="Auth Check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s5" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" value="Dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s2" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" value="Process" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s6" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se5" value="Store" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s3" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se6" value="Commit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s7" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" value="Query Alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s4" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se8" value="Render UI / PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1e293b;" edge="1" parent="1" source="s8" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
